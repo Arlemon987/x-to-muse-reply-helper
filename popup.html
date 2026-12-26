@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 360px; margin: 0; padding: 16px; background: #0b1220; color: #e7e9ea;
+         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 16px; margin: 0 0 2px; }
+  p { font-size: 12px; color: #8b98a5; line-height: 1.5; margin: 0 0 6px; }
+  h2 { font-size: 11px; letter-spacing: .12em; color: #8b98a5; margin: 18px 0 8px; font-weight: 800; }
+  label { display: block; font-size: 12px; color: #c9d4dd; margin: 0 0 5px; }
+  select, input[type="number"], input[type="text"], textarea {
+    width: 100%; box-sizing: border-box; background: #131e33; color: #e7e9ea;
+    border: 1px solid #26355a; border-radius: 10px; padding: 9px 10px; font-size: 14px; }
+  textarea { min-height: 58px; resize: vertical; font-family: inherit; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .field { margin-bottom: 10px; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e7e9ea;
+           background: #131e33; border: 1px solid #26355a; border-radius: 10px; padding: 9px 10px; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: #1d9bf0; }
+  button { width: 100%; margin-top: 16px; background: #1d9bf0; color: #fff; border: none;
+    border-radius: 999px; padding: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  button:hover { background: #1a8cd8; }
+  #saved { text-align: center; font-size: 12.5px; color: #00ba7c; height: 16px; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/icon48.png" width="28" height="28" style="vertical-align:-7px;border-radius:7px;margin-right:8px">X to Muse Reply Helper</h1>
+  <p>Select post text on X, click Send to Muse, copy the reply you like. Everything below is saved automatically.</p>
+
+  <h2>PRESET</h2>
+  <div class="field">
+    <select id="preset">
+      <option value="custom">Custom (your own mix below)</option>
+      <option value="human">Human Balanced - your screenshot settings</option>
+      <option value="ct">CT Degen - slang, bold, raw</option>
+      <option value="professional">Professional - clean and calm</option>
+      <option value="questions">Question Starter - always one question</option>
+      <option value="friend">Supportive Friend - warm with greetings</option>
+    </select>
+  </div>
+
+  <h2>REPLY SETTINGS</h2>
+  <div class="grid3">
+    <div class="field"><label for="count">Replies</label>
+      <select id="count">
+        <option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option>
+      </select></div>
+    <div class="field"><label for="minWords">Min words</label>
+      <input type="number" id="minWords" min="3" max="40"></div>
+    <div class="field"><label for="maxWords">Max words</label>
+      <input type="number" id="maxWords" min="3" max="40"></div>
+  </div>
+  <div class="field"><label for="tone">Type</label>
+    <select id="tone">
+      <option value="balanced">Balanced</option>
+      <option value="casual">Casual</option>
+      <option value="technical">Technical</option>
+      <option value="analytical">Analytical</option>
+      <option value="defi">DeFi</option>
+      <option value="skeptical">Skeptical</option>
+      <option value="humor">Humor</option>
+      <option value="supportive">Supportive</option>
+      <option value="bullish_rational">Bullish rational</option>
+    </select></div>
+  <div class="field"><label for="language">Language</label>
+    <select id="language">
+      <option value="auto">Auto detect</option>
+      <option value="English">English</option>
+      <option value="Bengali">Bengali</option>
+      <option value="Simplified Chinese">Simplified Chinese</option>
+      <option value="Hindi">Hindi</option>
+      <option value="Arabic">Arabic</option>
+      <option value="Spanish">Spanish</option>
+      <option value="Portuguese">Portuguese</option>
+      <option value="Indonesian">Indonesian</option>
+      <option value="Turkish">Turkish</option>
+      <option value="Japanese">Japanese</option>
+      <option value="Korean">Korean</option>
+      <option value="Russian">Russian</option>
+      <option value="French">French</option>
+      <option value="German">German</option>
+    </select></div>
+  <div class="field"><label for="profile">Instruction set</label>
+    <select id="profile">
+      <option value="twitai">TwitAI system - your previous instructions</option>
+      <option value="lemonar777">@lemonar777 - English, human creator</option>
+      <option value="crypton426">@Crypton426 - Simplified Chinese, 8-14 words</option>
+      <option value="crypticmadam">@0xcrypticmadam - Simplified English, 10-20 words</option>
+    </select></div>
+
+  <h2>HUMAN-LIKE CONTROLS</h2>
+  <div class="grid2">
+    <div class="field"><label for="imperfections">Imperfections</label>
+      <select id="imperfections">
+        <option value="off">Off - clean</option>
+        <option value="light">Light</option>
+        <option value="natural">Natural</option>
+        <option value="raw">Very raw</option>
+      </select></div>
+    <div class="field"><label for="emoji">Emoji</label>
+      <select id="emoji">
+        <option value="never">Never</option>
+        <option value="rarely">Rarely (max 1)</option>
+        <option value="sometimes">Sometimes</option>
+      </select></div>
+    <div class="field"><label for="questions">Questions</label>
+      <select id="questions">
+        <option value="never">Never</option>
+        <option value="sometimes">Sometimes</option>
+        <option value="always_one">Always one</option>
+        <option value="all">Every reply</option>
+      </select></div>
+    <div class="field"><label for="greeting">Greeting</label>
+      <select id="greeting">
+        <option value="auto">Mirror post</option>
+        <option value="always">Always</option>
+        <option value="never">Never</option>
+      </select></div>
+    <div class="field"><label for="mentions">Mentions</label>
+      <select id="mentions">
+        <option value="auto">Sometimes @ / without</option>
+        <option value="always_at">With @, max 1</option>
+        <option value="never">Never tag</option>
+      </select></div>
+    <div class="field"><label for="hashtags">Hashtags</label>
+      <select id="hashtags">
+        <option value="never">Never</option>
+        <option value="rarely">Rarely (max 1)</option>
+      </select></div>
+    <div class="field"><label for="slang">Slang</label>
+      <select id="slang">
+        <option value="none">None</option>
+        <option value="light">Light</option>
+        <option value="ct">Full CT slang</option>
+      </select></div>
+    <div class="field"><label for="creativity">Creativity</label>
+      <select id="creativity">
+        <option value="safe">Safe</option>
+        <option value="balanced">Balanced</option>
+        <option value="bold">Bold</option>
+      </select></div>
+    <div class="field"><label for="sentiment">Sentiment</label>
+      <select id="sentiment">
+        <option value="match">Match post</option>
+        <option value="positive">Positive</option>
+        <option value="neutral">Neutral</option>
+        <option value="skeptical">Skeptical</option>
+      </select></div>
+    <div class="field"><label for="personalAngle">Personal angle</label>
+      <select id="personalAngle">
+        <option value="none">None</option>
+        <option value="light">Light</option>
+        <option value="strong">Strong</option>
+      </select></div>
+    <div class="field"><label for="lengthMix">Length mix</label>
+      <select id="lengthMix">
+        <option value="mixed">Mixed lengths</option>
+        <option value="uniform">Uniform</option>
+      </select></div>
+    <div class="field"><label>&nbsp;</label>
+      <label class="check"><input type="checkbox" id="avoidRepeat"> Avoid repeating my recent replies</label></div>
+  </div>
+
+  <h2>YOUR WORDS</h2>
+  <div class="field"><label for="bannedWords">Banned words / phrases (comma separated)</label>
+    <input type="text" id="bannedWords" placeholder="example: synergy, unlock, journey"></div>
+  <div class="field"><label for="mustInclude">Must include sometimes (optional)</label>
+    <input type="text" id="mustInclude" placeholder="example: a word or name to drop in rarely"></div>
+  <div class="field"><label for="custom">Your extra instructions</label>
+    <textarea id="custom" placeholder="Anything else Muse must follow every time"></textarea></div>
+
+  <button id="openClaude">Open muse.ai tab</button>
+  <div id="saved"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

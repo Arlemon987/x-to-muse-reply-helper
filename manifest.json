@@ -1,0 +1,57 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "X to Muse Reply Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content-x.js"
+      ],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "content-muse.js"
+      ],
+      "matches": [
+        "https://muse.ai/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Select a post on X, send it to your open muse.ai tab automatically, and get 3-4 styled reply options back on X with copy buttons.",
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://muse.ai/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "X to Muse Reply Helper",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "version": "1.3.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtAx8bisu8+QotNMcA9vfeJJGn0JwoMH/TCpJS95JalFRQ9RI2+uTrUFnA8gzrxhuK0PpNQ15Vz9rMI6n563Js3dgwAXaqiBV0rTB2yvQW8B/cX4qSnvpYQ+SVYr0lrxv4QYeNOsrBRwM/wSSdxR4UpPTv84fEfIqVgjdhskr6Q6zgbUDfZsTIlOLASjYd+tVYPq5tKcclcrjgMD9fKUF5lYus8SNXSmre3JN/2SQdDQLXR6P8DOGmOuA1yaLBkiqvU1J4mvY3UaqmcHeQi3WbLMgnuSbz3iYFHGyeWKi/+2mPbRaSEOTuGR5VkZTptr8+eHQ9d1K8N/wuOqRlh4i8wIDAQAB"
+}
